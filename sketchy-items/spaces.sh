@@ -1,5 +1,25 @@
 #!/bin/bash
 
+## Space ID to Icon mapping
+## Maps actual space IDs to display icons
+declare -A SPACE_ICON_MAP=(
+	["1"]="1"
+	["2"]="2"
+	["3"]="3"
+	["4"]="4"
+	["5"]="5"
+	["6"]="Q"
+	["7"]="W"
+	["8"]="E"
+	["9"]="R"
+	["10"]="T"
+	["11"]="6"
+	["12"]="7"
+	["13"]="8"
+	["14"]="9"
+	["15"]="0"
+)
+
 ## Item properties
 dummy_space=(
 	icon.padding_left=6
@@ -36,10 +56,13 @@ addYabaiSpaces() {
 	sendLog "Detected yabai spaces : ${SPACES[*]}" "vomit"
 
 	for sid in "${SPACES[@]}"; do # For each existing space add corresponding item
+		# Get the mapped icon for this space ID
+		space_icon="${SPACE_ICON_MAP[$sid]:-$sid}"
+		
 		space=(${dummy_space[@]})
 		space+=(
 			associated_space=$sid
-			icon="$sid"
+			icon="$space_icon"
 			script="$SCRIPT_SPACES"
 		)
 
@@ -47,7 +70,7 @@ addYabaiSpaces() {
 			--set space.$sid "${space[@]}" \
 			--subscribe space.$sid mouse.clicked
 
-		sendLog "Add yabai native space item id : $sid" "vomit"
+		sendLog "Add yabai native space item id : $sid (icon: $space_icon)" "vomit"
 	done
 
 	separator+=(
@@ -67,9 +90,12 @@ addAerospaceSpaces() {
 	sendLog "Detected aerospace spaces : ${SPACES[*]}" "vomit"
 
 	for sid in "${SPACES[@]}"; do # For each existing space add corresponding item
+		# Get the mapped icon for this space ID
+		space_icon="${SPACE_ICON_MAP[$sid]:-$sid}"
+		
 		space=("${dummy_space[@]}")
 		space+=(
-			icon="$sid"
+			icon="$space_icon"
 			script="$SCRIPT_SPACES $sid"
 			drawing=on
 		)
@@ -78,7 +104,7 @@ addAerospaceSpaces() {
 			--set space.$sid "${space[@]}" \
 			--subscribe space.$sid aerospace_workspace_change mouse.clicked
 
-		sendLog "Add aerospace space item id : $sid" "vomit"
+		sendLog "Add aerospace space item id : $sid (icon: $space_icon)" "vomit"
 	done
 
 	separator+=(
@@ -96,9 +122,12 @@ addRiftSpaces() {
 	sendLog "Detected rift spaces : ${SPACES[*]}" "vomit"
 
 	for sid in "${SPACES[@]}"; do # For each existing space add corresponding item
+		# Get the mapped icon for this space ID (before formatting)
+		space_icon="${SPACE_ICON_MAP[$sid]:-$sid}"
+		
 		space=("${dummy_space[@]}")
 		space+=(
-			icon="$sid"
+			icon="$space_icon"
 			script="$SCRIPT_SPACES $workspace"
 			drawing=on
 		)
@@ -109,7 +138,7 @@ addRiftSpaces() {
 			--set space.$sid "${space[@]}" \
 			--subscribe space.$sid rift_workspace_changed mouse.clicked #rift_windows_changed
 
-		sendLog "Add rift space item id : $sid" "vomit"
+		sendLog "Add rift space item id : $sid (icon: $space_icon)" "vomit"
 	done
 
 	separator+=(

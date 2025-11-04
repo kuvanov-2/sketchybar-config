@@ -111,13 +111,13 @@ bar=(
 
 defaults=(
 	updates=when_shown
-	icon.font="$FONT:Regular:14.0"
+	icon.font="$FONT:Regular:18.0"
 	icon.color=$ICON_COLOR
 	padding_left=$OUTER_PADDINGS
 	padding_right=$OUTER_PADDINGS
 	icon.padding_left=$INNER_PADDINGS
 	icon.padding_right=$INNER_PADDINGS
-	label.font="$FONT:Semibold:13.0"
+	label.font="$FONT:Semibold:16.0"
 	label.color=$LABEL_COLOR
 	label.padding_left=$INNER_PADDINGS
 	label.padding_right=$INNER_PADDINGS
